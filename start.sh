@@ -41,13 +41,15 @@ do
             echo uninstalling "${PWD##*/}"
             pip3 uninstall -y "${PWD##*/}"
             # Install the extension in editable mode
-            pip3 install -e .
+            pip3 install --no-build-isolation -e .
             cd $APP_DIR
         fi
     fi
 done
 
-pip3 install -e /app/.
+# --no-build-isolation since build dependencies (setuptools, wheel) are already
+# pinned in requirements.in.txt and installed in the image.
+pip3 install --no-build-isolation -e /app/.
 
 # Set debug to true
 echo "Enabling debug mode"
