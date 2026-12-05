@@ -2,6 +2,8 @@
 
 set -e
 
+export PIP_DISABLE_PIP_VERSION_CHECK=1
+
 function wait_for () {
     local host=$1
     local port=$2
