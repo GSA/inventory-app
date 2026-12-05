@@ -3,6 +3,8 @@
 set -o errexit
 set -o pipefail
 
+export PIP_DISABLE_PIP_VERSION_CHECK=1
+
 # Configure vars for egress-proxy
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
