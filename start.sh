@@ -47,8 +47,6 @@ do
     fi
 done
 
-pip3 install -e /app/.
-
 # Set debug to true
 echo "Enabling debug mode"
 ckan config-tool $CKAN_INI -s DEFAULT "debug = true"
