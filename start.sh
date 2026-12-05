@@ -2,8 +2,6 @@
 
 set -e
 
-export PIP_DISABLE_PIP_VERSION_CHECK=1
-
 function wait_for () {
     local host=$1
     local port=$2
@@ -43,15 +41,11 @@ do
             echo uninstalling "${PWD##*/}"
             pip3 uninstall -y "${PWD##*/}"
             # Install the extension in editable mode
-            pip3 install --no-build-isolation -e .
+            pip3 install -e .
             cd $APP_DIR
         fi
     fi
 done
-
-# --no-build-isolation since build dependencies (setuptools, wheel) are already
-# pinned in requirements.in.txt and installed in the image.
-pip3 install --no-build-isolation -e /app/.
 
 # Set debug to true
 echo "Enabling debug mode"
