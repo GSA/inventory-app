@@ -14,6 +14,41 @@ ignore:
           bleach version exists. https://github.com/GSA/data.gov/issues/6122
         expires: 2027-09-10T00:00:00.000Z
         created: 2026-07-01T00:00:00.000Z
+  SNYK-PYTHON-BLEACH-23745966:
+    - "*":
+        reason: >-
+          Similar to the reason shown in SNYK-PYTHON-BLEACH-17356127 
+          No Bleach linkification references were found in the flagged application’s source.
+          No fixed bleach version exists. https://github.com/GSA/data.gov/issues/6122
+        expires: 2027-09-10T00:00:00.000Z
+        created: 2026-12-04T00:00:00.000Z
+  SNYK-PYTHON-CURLCFFI-23775794
+    - "*":
+        reason: >-
+          There is no fixed version for curl-cffi. https://github.com/GSA/data.gov/issues/6577
+        expires: 2026-12-18T00:00:00.000Z
+        created: 2026-12-03T00:00:00.000Z
+  SNYK-PYTHON-SETUPTOOLS-23787324
+    - "*":
+        reason: >-
+          There is no fixed version for setuptools. https://github.com/GSA/data.gov/issues/6578
+        expires: 2027-03-06T00:00:00.000Z
+        created: 2026-12-06T00:00:00.000Z
+  SNYK-PYTHON-PYYAML-23352466
+    - "*":
+        reason: >-
+          A fix was pushed into the master branch but not yet published. https://github.com/GSA/data.gov/issues/6579
+        expires: 2027-03-02T00:00:00.000Z
+        created: 2026-12-02T00:00:00.000Z
+  SNYK-PYTHON-MARKDOWN-23775785
+    - "*":
+        reason: >-
+          A fix was pushed into the master branch but not yet published.
+          Note that this ticket https://github.com/GSA/data.gov/issues/6580 is put in place to track the CKAN issue.
+          We also want to put this in ignore while CKAN handles this issue.
+          Since the vulnerability is high, the expiration should be end of this month.
+        expires: 2026-12-31T00:00:00.000Z
+        created: 2026-10-29T00:00:00.000Z
 patch: {}
 # specify the directories or files to be excluded from import:
 exclude:
