@@ -3,6 +3,8 @@
 set -o errexit
 set -o pipefail
 
+export PIP_DISABLE_PIP_VERSION_CHECK=1
+
 # Configure vars for egress-proxy
 export SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
 export REQUESTS_CA_BUNDLE=/etc/ssl/certs/ca-certificates.crt
@@ -15,8 +17,10 @@ else
   export https_proxy=$proxy_url
 fi
 
-# Add the current directory to our virtualenv
-pip3 install -e .
+# Install our custom CKAN extension `datagov_inventory` into the virtual env.
+# --no-build-isolation since build dependencies (setuptools, wheel) are already pinned in
+# requirements.in.txt and installed during staging.
+pip3 install --no-build-isolation -e .
 
 function vcap_get_service () {
   local path name
