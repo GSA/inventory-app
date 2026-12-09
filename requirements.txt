@@ -19,7 +19,7 @@ ckanext-envvars==0.0.6
 ckanext-pgsearch @ git+https://github.com/GSA/ckanext-pgsearch.git@3d9609e032a4f4a2aaa53a3711fb407b41008c6f
 ckanext-s3filestore @ git+https://github.com/keitaroinc/ckanext-s3filestore.git@234205b48ca504bfe8a343dd2076b481c221342e
 ckanext-saml2auth @ git+https://github.com/GSA/ckanext-saml2auth.git@3d74c1fb6cdb42574b8cbacb6b74c0263150ebd4
-ckanext-usmetadata==0.3.5
+ckanext-usmetadata==0.3.6
 -e git+https://github.com/ckan/ckanext-xloader.git@11eb3e64867ac9aa3cab95236e3eed520f601012#egg=ckanext_xloader
 ckantoolkit==0.0.7
 click==8.1.7
