@@ -5,7 +5,7 @@ git+https://github.com/GSA/ckanext-saml2auth.git@ckan-2-11-datagov#egg=ckanext-s
 git+https://github.com/keitaroinc/ckanext-s3filestore.git#egg=ckanext-s3filestore
 -e git+https://github.com/ckan/ckanext-xloader.git@1.2.0#egg=ckanext-xloader
 
-ckanext-usmetadata>=0.3.3
+ckanext-usmetadata>=0.3.6
 ckanext-datajson>=0.1.29
 ckanext-dcat-usmetadata~=0.6.0
 ckanext-envvars>=0.0.3
@@ -49,7 +49,8 @@ requests==2.33.0
 rq==1.16.2
 simplejson==3.19.2
 SQLAlchemy[mypy]==1.4.52
-sqlparse==0.6.0
+#sqlparse==0.6.0
+sqlparse==0.6.1
 #typing_extensions==4.12.2
 typing_extensions>=4.13.2
 tzlocal==5.2

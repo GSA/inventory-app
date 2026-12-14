@@ -19,7 +19,7 @@ ckanext-envvars==0.0.6
 ckanext-pgsearch @ git+https://github.com/GSA/ckanext-pgsearch.git@3d9609e032a4f4a2aaa53a3711fb407b41008c6f
 ckanext-s3filestore @ git+https://github.com/keitaroinc/ckanext-s3filestore.git@234205b48ca504bfe8a343dd2076b481c221342e
 ckanext-saml2auth @ git+https://github.com/GSA/ckanext-saml2auth.git@3d74c1fb6cdb42574b8cbacb6b74c0263150ebd4
-ckanext-usmetadata==0.3.5
+ckanext-usmetadata==0.3.6
 -e git+https://github.com/ckan/ckanext-xloader.git@11eb3e64867ac9aa3cab95236e3eed520f601012#egg=ckanext_xloader
 ckantoolkit==0.0.7
 click==8.1.7
@@ -37,7 +37,7 @@ Flask-Session==0.8.0
 Flask-WTF==1.2.1
 gevent==26.9.0
 greenlet==3.3.1
-gunicorn==26.2.0
+gunicorn==27.0.1
 idna==3.20
 ijson==3.6.0
 importlib-resources==5.13.0
@@ -64,7 +64,7 @@ packaging==24.1
 passlib==1.7.4
 pathspec==1.1.1
 pika==1.4.4
-pip==26.2.1
+pip==26.2.2
 polib==1.2.0
 psycopg2==2.9.11
 pycparser==3.11
@@ -88,7 +88,7 @@ simplejson==3.19.2
 six==1.17.0
 SQLAlchemy==1.4.52
 sqlalchemy2-stubs==0.0.2a38
-sqlparse==0.6.0
+sqlparse==0.6.1
 tabulator==1.53.5
 tomli==2.5.0
 typing_extensions==4.16.0

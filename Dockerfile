@@ -27,6 +27,8 @@ WORKDIR ${APP_DIR}
 RUN pip3 install --ignore-installed -r ${APP_DIR}/requirements.txt -r ${APP_DIR}/requirements-dev.txt
 # Upgrade jsonschema for DCAT v3.0 converter (after datajson installs 2.4.0)
 RUN pip3 install --upgrade jsonschema>=4.23.0 referencing==0.35.1
+# Register the local CKAN plugin for containers that do not run start.sh.
+RUN pip3 install -e ${APP_DIR}
 # COPY docker-entrypoint.d/* /docker-entrypoint.d/
 
 # What saml2 info do we need?

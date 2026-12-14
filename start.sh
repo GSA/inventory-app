@@ -49,10 +49,6 @@ do
     fi
 done
 
-# --no-build-isolation since build dependencies (setuptools, wheel) are already
-# pinned in requirements.in.txt and installed in the image.
-pip3 install --no-build-isolation -e /app/.
-
 # Set debug to true
 echo "Enabling debug mode"
 ckan config-tool $CKAN_INI -s DEFAULT "debug = true"
