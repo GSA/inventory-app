@@ -49,6 +49,15 @@ ignore:
           Since the vulnerability is high, the expiration should be end of this month.
         expires: 2026-12-31T00:00:00.000Z
         created: 2026-10-29T00:00:00.000Z
+  SNYK-PYTHON-PYSAML2-24223765:
+    - "*":
+        reason: >-
+          Not affected. The flaw is in CryptoBackendXMLSecurity.validate_signature();
+          pysaml2 defaults to the xmlsec1 backend and neither inventory nor
+          ckanext-saml2auth sets crypto_backend. No fixed pysaml2 version exists.
+          https://github.com/GSA/data.gov/issues/6600
+        expires: 2027-01-13T00:00:00.000Z
+        created: 2026-12-14T00:00:00.000Z
 patch: {}
 # specify the directories or files to be excluded from import:
 exclude:
