@@ -58,6 +58,15 @@ ignore:
           https://github.com/GSA/data.gov/issues/6600
         expires: 2027-01-13T00:00:00.000Z
         created: 2026-12-14T00:00:00.000Z
+  SNYK-PYTHON-PYSAML2-24223766:
+    - "*":
+        reason: >-
+          Not affected. The flaw is in unsigned LogoutRequest parsing via
+          handle_logout_request(); ckanext-saml2auth never calls it, and its /slo
+          view only redirects to the CKAN logout. No fixed pysaml2 version exists.
+          https://github.com/GSA/data.gov/issues/6600
+        expires: 2027-03-14T00:00:00.000Z
+        created: 2026-12-14T00:00:00.000Z
 patch: {}
 # specify the directories or files to be excluded from import:
 exclude:
