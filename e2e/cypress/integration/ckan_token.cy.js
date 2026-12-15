@@ -9,13 +9,13 @@ describe('CKAN Token', () => {
     });
     
     it('Can get CKAN token', () => {
-        const token_data = Cypress.env('token_data');
+        const token_data = Cypress.expose('token_data');
         expect(token_data.api_token).to.have.length(175);
         expect(token_data.jti).to.have.length(43);
     });
 
     it('Can authorize with token', () => {
-        const token_data = Cypress.env('token_data');
+        const token_data = Cypress.expose('token_data');
         cy.logout();
 
         // 403 without token

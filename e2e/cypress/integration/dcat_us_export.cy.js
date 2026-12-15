@@ -2,6 +2,7 @@ import 'cypress-file-upload';
 
 describe('DCAT-US Export', () => {
     const dataset_title = 'test-dataset-2';
+    const downloaded_files = ['draft.zip', 'draft_data.json', 'redacted.zip', 'data.json'];
 
     before(() => {
         cy.create_token();
@@ -46,9 +47,7 @@ describe('DCAT-US Export', () => {
                 expect(response.body).to.have.property('success', true);
             });
         });
-        cy.exec('rm cypress/downloads/draft*', { failOnNonZeroExit: false });
-        cy.exec('rm cypress/downloads/redacted.zip', { failOnNonZeroExit: false });
-        cy.exec('rm cypress/downloads/data.json', { failOnNonZeroExit: false });
+        cy.task('deleteDownloads', downloaded_files);
 
         cy.login();
     });
@@ -62,9 +61,7 @@ describe('DCAT-US Export', () => {
         cy.delete_dataset('draft-dataset-2');
         cy.delete_organization('test-organization');
         cy.delete_organization('test-sub-organization');
-        cy.exec('rm cypress/downloads/draft*', { failOnNonZeroExit: false });
-        cy.exec('rm cypress/downloads/redacted.zip', { failOnNonZeroExit: false });
-        cy.exec('rm cypress/downloads/data.json', { failOnNonZeroExit: false });
+        cy.task('deleteDownloads', downloaded_files);
         cy.revoke_token();
     });
 
@@ -75,12 +72,11 @@ describe('DCAT-US Export', () => {
             'draft.zip'
         );
 
-        cy.exec('unzip cypress/downloads/draft.zip -d cypress/downloads');
-        cy.exec("grep -q 'Test Dataset 1' cypress/downloads/draft_data.json", { failOnNonZeroExit: false })
-            .its('code')
-            .should('eq', 1);
-        cy.exec("grep -q 'Draft Dataset 1' cypress/downloads/draft_data.json").its('code').should('eq', 0);
-        cy.exec("grep -q 'Draft Dataset 2' cypress/downloads/draft_data.json").its('code').should('eq', 0);
+        cy.task('unzipDownload', 'draft.zip');
+        cy.task('isExistFile', 'draft_data.json')
+            .should('not.contain', 'Test Dataset 1')
+            .and('contain', 'Draft Dataset 1')
+            .and('contain', 'Draft Dataset 2');
     });
 
     it('Can create a zip export of the organization datasets', () => {
@@ -90,12 +86,11 @@ describe('DCAT-US Export', () => {
             'redacted.zip'
         );
 
-        cy.exec('unzip cypress/downloads/redacted.zip -d cypress/downloads');
-        cy.exec("grep -q 'Draft Dataset 1' cypress/downloads/data.json", { failOnNonZeroExit: false })
-            .its('code')
-            .should('eq', 1);
-        cy.exec("grep -q 'Test Dataset 1' cypress/downloads/data.json").its('code').should('eq', 0);
-        cy.exec("grep -q 'Test Sub Dataset 1' cypress/downloads/data.json").its('code').should('eq', 0);
+        cy.task('unzipDownload', 'redacted.zip');
+        cy.task('isExistFile', 'data.json')
+            .should('not.contain', 'Draft Dataset 1')
+            .and('contain', 'Test Dataset 1')
+            .and('contain', 'Test Sub Dataset 1');
     });
 
     it('Submit Required Metadata works', () => {

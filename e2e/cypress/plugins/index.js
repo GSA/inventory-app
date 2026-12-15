@@ -19,6 +19,7 @@
 
 const path = require('path');
 const fs = require('fs');
+const { execFileSync } = require('child_process');
 
 const downloadDirectory = path.join(__dirname, '..', 'downloads');
 
@@ -78,6 +79,16 @@ module.exports = (on, config) => {
     },
     log(message) {
         console.log('CYPRESS_LOG:', message);
+        return null;
+    },
+    deleteDownloads(fileNames) {
+        fileNames.forEach((fileName) => {
+            fs.rmSync(path.join(downloadDirectory, fileName), { force: true });
+        });
+        return null;
+    },
+    unzipDownload(fileName) {
+        execFileSync('unzip', ['-o', path.join(downloadDirectory, fileName), '-d', downloadDirectory]);
         return null;
     }
     });

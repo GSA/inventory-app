@@ -29,7 +29,7 @@ describe('Dataset', () => {
     });
 
     it('Add resource to private dataset via API', () => {
-        const token_data = Cypress.env('token_data');
+        const token_data = Cypress.expose('token_data');
         cy.logout();
         cy.fixture('ckan_resource.csv', 'binary').then((ckan_resource) => {
             // File in binary format gets converted to blob so it can be sent as Form data
