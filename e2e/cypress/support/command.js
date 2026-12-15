@@ -9,7 +9,7 @@ function get_token_jti(api_token) {
 }
 
 function api_headers(extra_headers = {}) {
-    const token_data = Cypress.env('token_data');
+    const token_data = Cypress.expose('token_data');
     const csrf_token = Cypress.$('meta[name="_csrf_token"]').attr('content');
     const headers = {
         'X-CKAN-API-Key': token_data.api_token,
@@ -66,20 +66,14 @@ Cypress.Commands.add('login', (userName, password) => {
     cy.logout();
     cy.visit('/user/login');
 
-    if (!userName) {
-        userName = Cypress.env('USER');
-        cy.log(userName, process.env);
-    }
-    if (!password) {
-        password = Cypress.env('USER_PASSWORD');
-    }
+    cy.env(['USER', 'USER_PASSWORD']).then(({ USER, USER_PASSWORD }) => {
+        // Hide flask debug toolbar
+        cy.get('#flDebugHideToolBarButton').click();
 
-    // Hide flask debug toolbar
-    cy.get('#flDebugHideToolBarButton').click();
-
-    cy.get('#field-login').type(userName);
-    cy.get('#field-password').type(password);
-    cy.get('.btn-primary').click();
+        cy.get('#field-login').type(userName || USER);
+        cy.get('#field-password').type(password || USER_PASSWORD, { log: false });
+        cy.get('.btn-primary').click();
+    });
 
 });
 
@@ -90,7 +84,7 @@ Cypress.Commands.add('logout', () => {
 
 Cypress.Commands.add('create_token', (tokenName) => {
     // return if token already exists
-    const token_data = Cypress.env('token_data');
+    const token_data = Cypress.expose('token_data');
     
     if (token_data) {
         cy.log('Token already exists. skipping token creation.');
@@ -103,18 +97,17 @@ Cypress.Commands.add('create_token', (tokenName) => {
         tokenName = 'cypress token';
     }
 
-    const userName = Cypress.env('USER');
-    // create an API token named 'cypress token'
-    cy.visit('/user/' + userName + '/api-tokens');
+    cy.env(['USER']).then(({ USER }) => {
+        // create an API token named 'cypress token'
+        cy.visit('/user/' + USER + '/api-tokens');
 
-    cy.get('body').then($body => {
         cy.get('#name').type('cypress token');
         cy.get('button[value="create"]').click();
         // Find the token in the success alert and save its JWT id for revocation.
         cy.get('div.alert-success code').invoke('text').then((api_token) => {
             api_token = api_token.trim();
             const jti = get_token_jti(api_token);
-            Cypress.env('token_data', { api_token: api_token, jti: jti });
+            Cypress.expose('token_data', { api_token: api_token, jti: jti });
         });
         cy.log('cypress token created.');
     });
@@ -123,7 +116,7 @@ Cypress.Commands.add('create_token', (tokenName) => {
 
 Cypress.Commands.add('revoke_token', (tokenName) => {
 
-    const token_data = Cypress.env('token_data');
+    const token_data = Cypress.expose('token_data');
 
     if (!token_data) {
         return;
@@ -139,7 +132,7 @@ Cypress.Commands.add('revoke_token', (tokenName) => {
         headers: api_headers(),
         body: {jti: token_data.jti}
     }).then(() => {
-        Cypress.env('token_data', null);
+        Cypress.expose('token_data', null);
     });
 });
 
@@ -425,7 +418,7 @@ Cypress.Commands.add('requiredMetadata', (title) => {
     cy.get('.react-tags input').type('1234{enter}');
     cy.get('select[name=owner_org]').select('test-organization');
     cy.get('input[placeholder="Select publisher"]').type('top level publisher');
-    cy.get('input[placeholder="Select publisher"]').type('{downarrow}{enter}');
+    cy.contains('.react-autosuggest__suggestion', 'top level publisher').click();
     cy.get('input[name=contact_name]').type(chance.name());
     cy.get('input[name=contact_email]').type(chance.email());
     cy.get('input[name=unique_id]').type(chance.string({ length: 10 }));

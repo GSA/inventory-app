@@ -14,6 +14,7 @@ jobs:
     uses: GSA/data.gov/.github/workflows/snyk-template.yml@main
     with:
       all_projects: true
+      npm_working_directory: e2e
       python_requirements_file: requirements.txt
       python_version: "3.10"
       severity_threshold: medium
