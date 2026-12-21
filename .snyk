@@ -25,13 +25,9 @@ ignore:
   SNYK-PYTHON-CURLCFFI-23775794:
     - "*":
         reason: >-
-          Not affected. The only curl_cffi request is fetch_dcat_catalog() in
-          dcat/dcat_converter.py, called only by that module's standalone CLI,
-          which is not registered as a CKAN command and is not reachable from
-          the web app. The DCAT-US v3.0 export path only calls
-          convert_dcat_catalog(), which makes no requests. Upstream fix is in
-          0.17.2 (GHSA-937m-8j27-vx7r), only released as 0.17.2b1 so far;
-          upgrade once stable. https://github.com/GSA/data.gov/issues/6577
+          Not affected. curl_cffi is only used by the standalone
+          dcat_converter CLI, not the web app. Upgrade to 0.17.2 once
+          released. https://github.com/GSA/data.gov/issues/6577
         expires: 2027-03-21T00:00:00.000Z
         created: 2026-12-03T00:00:00.000Z
   SNYK-PYTHON-SETUPTOOLS-23787324:
