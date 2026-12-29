@@ -1,4 +1,4 @@
-git+https://github.com/GSA/ckan.git@ckan-2.11.6-nosolr#egg=ckan
+git+https://github.com/GSA/ckan.git@ckan-2.11.8-nosolr#egg=ckan
 # TODO https://github.com/GSA/datagov-deploy/issues/2794
 git+https://github.com/GSA/ckanext-pgsearch.git@main#egg=ckanext-pgsearch
 git+https://github.com/GSA/ckanext-saml2auth.git@ckan-2-11-datagov#egg=ckanext-saml2auth

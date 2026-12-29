@@ -1,4 +1,4 @@
-FROM ckan/ckan-dev:2.11.0
+FROM ckan/ckan-dev:2.11.8-py3.11
 # Inherit from here: https://github.com/okfn/docker-ckan/blob/master/ckan-dev/2.10/Dockerfile
 # And then from here: https://github.com/okfn/docker-ckan/blob/master/ckan-base/2.10/Dockerfile
 
@@ -12,7 +12,7 @@ ENV APP_DIR=/app
 # TODO: Figure out if these things are necessary?
 # add dependencies for cryptography and vim
 # RUN apk add libressl-dev musl-dev libffi-dev xmlsec vim xmlsec-dev
-
+    
 # Install vim and zip
 RUN apt-get update -y && \ 
   apt-get install -y vim zip xmlsec1 ncat
