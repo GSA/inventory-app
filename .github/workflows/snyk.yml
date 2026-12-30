@@ -16,7 +16,7 @@ jobs:
       all_projects: true
       npm_working_directory: e2e
       python_requirements_file: requirements.txt
-      python_version: "3.10"
+      python_version: "3.11"
       severity_threshold: medium
     secrets:
       SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
