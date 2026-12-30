@@ -65,7 +65,13 @@ class TestFooter:
     def test_shows_seal_domain_and_powered_by_wording(self, app):
         for footer in self._footers(app):
             text = _text(footer)
-            assert 'inventory.data.gov' in text
+            domain = re.search(
+                r'<p class="usa-identifier__identity-domain">(.*?)</p>',
+                footer,
+                re.S,
+            )
+            assert domain
+            assert _text(domain.group(1)) == 'inventory.data.gov'
             assert (
                 'Powered by the U.S. General Services Administration' in text
             )
