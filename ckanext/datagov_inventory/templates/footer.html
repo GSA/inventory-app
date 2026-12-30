@@ -1,0 +1,41 @@
+{% set required_links = [
+  ('About GSA', 'https://www.gsa.gov/about-gsa'),
+  ('Accessibility statement', 'https://www.gsa.gov/website-information/accessibility-statement'),
+  ('FOIA requests', 'https://www.gsa.gov/reference/freedom-of-information-act-foia'),
+  ('No FEAR Act data', 'https://www.gsa.gov/reference/civil-rights-programs/the-no-fear-act'),
+  ('Office of the Inspector General', 'https://www.gsaig.gov'),
+  ('Performance reports', 'https://www.gsa.gov/about-gsa/newsroom/budget-and-performance'),
+  ('Privacy policy', 'https://www.gsa.gov/website-information/website-policies#privacy'),
+] %}
+<footer>
+  <div class="usa-identifier">
+    <section class="usa-identifier__section usa-identifier__section--masthead" aria-label="Agency identifier">
+      <div class="usa-identifier__container">
+        <div class="usa-identifier__logos">
+          <a href="https://www.gsa.gov/" class="usa-identifier__logo">
+            <img class="usa-identifier__logo-img" src="/gsa-seal-white.svg" alt="GSA seal">
+          </a>
+        </div>
+        <section class="usa-identifier__identity" aria-label="Agency description">
+          <p class="usa-identifier__identity-domain">inventory.data.gov</p>
+          <p class="usa-identifier__identity-disclaimer">Powered by the <a href="https://www.gsa.gov/">U.S. General Services Administration</a></p>
+        </section>
+      </div>
+    </section>
+    <nav class="usa-identifier__section usa-identifier__section--required-links" aria-label="Important links">
+      <div class="usa-identifier__container">
+        <ul class="usa-identifier__required-links-list">
+          {% for label, href in required_links %}
+            <li class="usa-identifier__required-links-item"><a class="usa-identifier__required-link usa-link" href="{{ href }}">{{ label }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+    </nav>
+    <section class="usa-identifier__section usa-identifier__section--usagov" aria-label="U.S. government information and services">
+      <div class="usa-identifier__container">
+        <div class="usa-identifier__usagov-description">Looking for U.S. government information and services?</div>
+        <a class="usa-link" href="https://www.usa.gov/">Visit USA.gov</a>
+      </div>
+    </section>
+  </div>
+</footer>
