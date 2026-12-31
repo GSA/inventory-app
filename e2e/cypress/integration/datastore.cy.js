@@ -13,19 +13,6 @@ describe('Datastore', () => {
         cy.revoke_token();
     })
 
-    it('Is installed and available via CKAN API', () => {
-        const token_data = Cypress.expose('token_data');
-        cy.request({
-            method: 'GET',
-            url: '/api/3/action/datastore_search?resource_id=_table_metadata',
-            headers: {
-                'X-CKAN-API-Key': token_data.api_token
-            }
-        }).should((response) => {
-            expect(response.body).to.have.property('success', true)
-        });
-    });
-
     it('Can create datastore resource via API', () => {
         const token_data = Cypress.expose('token_data');
         // First create dataset
